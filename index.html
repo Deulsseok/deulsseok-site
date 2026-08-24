@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>들썩 | 광고대행 · 게임 제작</title>
+<meta name="description" content="들썩은 소상공인을 위한 SNS 광고대행과 게임 제작을 함께하는 스튜디오입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --ink: #21201C;
+    --ink-soft: #6B6A63;
+    --line: #E7E4DC;
+    --accent: #E0592A;
+    --accent-ink: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", -apple-system, "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 18px;
+  }
+  h1 {
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .lede {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-family: "Pretendard", sans-serif;
+    font-size: 26px; font-weight: 800; letter-spacing: -0.01em;
+    margin-bottom: 32px;
+  }
+
+  .services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 640px) { .services { grid-template-columns: 1fr; } }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+  }
+  .service-card .tag {
+    display: inline-block;
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    background: rgba(224, 89, 42, 0.08);
+    border-radius: 999px; padding: 4px 12px; margin-bottom: 16px;
+  }
+  .service-card h3 {
+    font-family: "Pretendard", sans-serif;
+    font-size: 20px; font-weight: 700; margin-bottom: 10px;
+  }
+  .service-card p { color: var(--ink-soft); font-size: 15px; }
+  .service-card ul { margin-top: 14px; padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; }
+  .service-card li { margin-bottom: 4px; }
+
+  .about-body { color: var(--ink-soft); font-size: 16px; max-width: 62ch; }
+  .about-body p + p { margin-top: 14px; }
+
+  .contact {
+    display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline;
+  }
+  .contact a {
+    color: var(--ink); font-weight: 600; text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+  .contact a:hover { color: var(--accent); }
+
+  footer {
+    padding: 36px 0 56px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  footer .biz-line { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Deulsseok Studio</p>
+    <h1>들썩</h1>
+    <p class="lede">소상공인의 SNS 광고를 대행하고, 직접 게임도 만듭니다.<br>골목상권이 들썩이도록, 작은 브랜드의 이야기를 재미있게 풀어냅니다.</p>
+  </header>
+
+  <section id="about">
+    <h2>소개</h2>
+    <div class="about-body">
+      <p>들썩은 소상공인을 위한 SNS 광고 콘텐츠 제작·운영을 핵심 사업으로 하는 스튜디오입니다. 지역 경제와 골목상권이 다시 활기를 띠는 데 보탬이 되고자, 기획부터 제작, 게재까지 광고 전 과정을 함께합니다.</p>
+      <p>광고 사업과 나란히, 직접 게임을 기획하고 만드는 것도 들썩의 또 다른 축입니다. 두뇌 게임 "패턴잠금해제"를 시작으로, 가볍게 즐길 수 있는 캐주얼 게임들을 선보이고 있습니다.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>사업 영역</h2>
+    <div class="services">
+      <div class="service-card">
+        <span class="tag">Advertising</span>
+        <h3>SNS 광고대행</h3>
+        <p>소상공인의 규모와 예산에 맞춘 광고 기획·제작·운영 대행 서비스입니다.</p>
+        <ul>
+          <li>SNS 광고 콘텐츠 기획 및 제작</li>
+          <li>광고 게재 및 운영 대행</li>
+          <li>경영 컨설팅 · 인테리어 자문</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="tag">Game</span>
+        <h3>게임 제작</h3>
+        <p>가볍고 재미있게 즐길 수 있는 모바일 캐주얼 게임을 기획하고 개발합니다.</p>
+        <ul>
+          <li>모바일 게임 기획 및 개발</li>
+          <li>대표작: 패턴잠금해제</li>
+          <li>Google Play · Toss 등 멀티 플랫폼 배포</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>연락처</h2>
+    <div class="contact">
+      <a href="mailto:deulsseok.studio@gmail.com">deulsseok.studio@gmail.com</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="biz-line">들썩 · 대표: 맹진우</p>
+    <p class="biz-line">사업자등록번호: [사업자등록번호 입력]</p>
+    <p>&copy; 2026 Deulsseok. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
