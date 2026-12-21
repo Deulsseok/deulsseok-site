@@ -14,7 +14,7 @@ button{font-family:inherit}
 .mq{display:flex;width:max-content;animation:mq 30s linear infinite}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .l{stroke-dasharray:700;transition:stroke-dashoffset .9s ease}
-.nd{position:absolute;display:flex;flex-direction:column;gap:3px;align-items:center;padding:13px 24px;border-radius:999px;border:1.5px solid #E8590C;font-weight:700;font-size:clamp(14px,1.7vw,19px);transition:opacity .5s,transform .5s;white-space:nowrap}
+.nd{opacity:0;position:absolute;display:flex;flex-direction:column;gap:3px;align-items:center;padding:13px 24px;border-radius:999px;border:1.5px solid #E8590C;font-weight:700;font-size:clamp(14px,1.7vw,19px);transition:opacity .5s,transform .5s;white-space:nowrap}
 .nd:hover{background:#E8590C !important;color:#100F0D !important}
 @media (max-width:760px){.nd{padding:10px 16px;font-size:14px;gap:2px}}
 @media (prefers-reduced-motion: reduce){.mq{animation:none}.l,.nd{transition:none}}
