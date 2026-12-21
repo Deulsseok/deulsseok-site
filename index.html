@@ -114,7 +114,9 @@ pj.map(function(_,i){return i;}).sort(function(a,b){return pj[a].z-pj[b].z;}).fo
 ctx.restore();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 var phase=0,line=0,open=false,hint=document.getElementById("hint");
-function setHint(){hint.textContent=phase===0?LINES[line]:phase===1?"준비 완료!":(open?"이름을 눌러 이동하세요":"오브를 눌러보세요");}
+var IDLE=["가운데를 눌러 들썩여 보세요","눌러보세요, 동네가 들썩입니다","여기, 한 번만 눌러보세요","연결은 한 번의 터치에서 시작됩니다"],OPENED=["연결됐습니다. 궁금한 곳을 눌러보세요","어디부터 둘러볼까요","한 곳씩 이어서 구경해 보세요"],cur="",curKey="";
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function setHint(){if(phase===0){hint.textContent=LINES[line];return;}if(phase===1){hint.textContent="준비 완료!";return;}var k=open?"o":"i";if(k!==curKey){curKey=k;cur=pick(open?OPENED:IDLE);}hint.textContent=cur;}
 setHint();
 var iv=setInterval(function(){line=(line+1)%LINES.length;setHint();},550);
 setTimeout(function(){clearInterval(iv);phase=1;setHint();},1900);
