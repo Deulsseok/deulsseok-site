@@ -26,15 +26,16 @@ h1,h2{line-height:1.2 !important;letter-spacing:-0.02em}
 p{line-height:1.85 !important}
 .tp{text-wrap:pretty}
 </style>
+<style>@media (max-width:600px){.hd2{gap:14px 12px !important}.nv{order:3;width:100%;justify-content:space-between;gap:0 !important;font-size:15px !important}.hc{padding:9px 18px !important;font-size:14px !important}}</style>
 </head>
 <body>
 
 <div style="background:#100F0D;color:#EFE9DD;font-family:'Noto Sans KR',sans-serif;overflow:hidden">
 
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,64px)">
+<div class="hd2" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,64px)">
 <a href="index.html" style="display:flex;align-items:center;gap:12px;font-family:'Black Han Sans',sans-serif;font-size:28px"><span style="width:36px;height:36px;border-radius:50%;background:#E8590C"></span>들썩</a>
-<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:16px;color:#A9A296"><a href="work.html">광고 레퍼런스</a><a href="services.html">하는 일</a><a href="games.html">게임 · 앱</a></div>
-<a href="contact.html" style="background:transparent;border:1.5px solid #E8590C;color:#E8590C;font-weight:700;font-size:16px;padding:13px 24px;border-radius:999px">문의하기 ↗</a>
+<div class="nv" style="display:flex;flex-wrap:wrap;gap:28px;font-size:16px;color:#A9A296"><a href="work.html">광고 레퍼런스</a><a href="services.html">하는 일</a><a href="games.html">게임 · 앱</a></div>
+<a class="hc" href="contact.html" style="background:transparent;border:1.5px solid #E8590C;color:#E8590C;font-weight:700;font-size:16px;padding:13px 24px;border-radius:999px">문의하기 ↗</a>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);border-top:1px solid rgba(239,233,221,.12);font-size:14px;letter-spacing:.14em;color:#A9A296">
@@ -121,17 +122,17 @@ function setHint(){if(phase<2){hint.textContent="";return;}var k=open?"o":"i";if
 setHint();
 var posD=[["16%","26%"],["84%","26%"],["13%","72%"],["86%","74%"],["50%","91%"],["50%","9%"]];
 var linD=[[176,161],[924,161],[143,446],[946,459],[550,570],[550,56]];
-var posM=[["27%","8%"],["73%","8%"],["27%","92%"],["73%","92%"],["50%","19%"],["50%","81%"]];
-var linM=[[108,46],[292,46],[108,534],[292,534],[200,110],[200,470]];
+var posM=[["20%","25%"],["80%","25%"],["20%","75%"],["80%","75%"],["50%","88.3%"],["50%","11.7%"]];
+var linM=[[80,150],[320,150],[80,450],[320,450],[200,530],[200,70]];
 var pos=posD,mob=false;
 function layout(){
 mob=window.innerWidth<=760;pos=mob?posM:posD;
 var st=document.getElementById("stage"),sv=document.getElementById("lsvg"),ow=document.getElementById("orbWrap");
-st.style.aspectRatio=mob?"400 / 580":"1100 / 620";
-sv.setAttribute("viewBox",mob?"0 0 400 580":"0 0 1100 620");
+st.style.aspectRatio=mob?"400 / 600":"1100 / 620";
+sv.setAttribute("viewBox",mob?"0 0 400 600":"0 0 1100 620");
 ow.style.width=mob?"200px":"";
-var c=mob?[200,290]:[550,310],L=mob?linM:linD;
-for(var i=0;i<6;i++){var ln=document.getElementById("ls"+i);ln.setAttribute("x1",c[0]);ln.setAttribute("y1",c[1]);ln.setAttribute("x2",L[i][0]);ln.setAttribute("y2",L[i][1]);}
+var c=mob?[200,300]:[550,310],L=mob?linM:linD;
+for(var i=0;i<6;i++){var ln=document.getElementById("ls"+i);var sx=c[0],sy=c[1];if(mob){var dx=L[i][0]-c[0],dy=L[i][1]-c[1],dl=Math.sqrt(dx*dx+dy*dy);sx=c[0]+dx/dl*108;sy=c[1]+dy/dl*108;}ln.setAttribute("x1",sx);ln.setAttribute("y1",sy);ln.setAttribute("x2",L[i][0]);ln.setAttribute("y2",L[i][1]);}
 }
 layout();window.addEventListener("resize",function(){layout();render();});
 function render(){
