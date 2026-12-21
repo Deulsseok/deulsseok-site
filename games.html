@@ -11,7 +11,7 @@ body{margin:0}
 a{color:inherit;text-decoration:none}
 .ln{stroke-dasharray:420;stroke-dashoffset:0;animation:dr 4s ease-in-out infinite}
 @keyframes dr{from{stroke-dashoffset:420}45%,100%{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){.ln{animation:none}}
+
 </style>
 
 <style>
@@ -21,7 +21,7 @@ p{line-height:1.85 !important}
 .tp{text-wrap:pretty}
 </style>
 <style>
-@media (prefers-reduced-motion:no-preference){
+@media all{
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.hv{transition:opacity .8s ease,transform .5s ease,box-shadow .35s ease,border-color .35s ease}
@@ -36,7 +36,7 @@ p{line-height:1.85 !important}
 }
 </style>
 <style>
-@media (prefers-reduced-motion:no-preference){
+@media all{
 @keyframes cfpan{0%{transform:scale(1.22) translate(3%,0)}50%{transform:scale(1.22) translate(-3%,-1.5%)}100%{transform:scale(1.22) translate(3%,0)}}
 .cfi{animation:cfpan 12s ease-in-out infinite;transform-origin:center}
 .cfw::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:cfsh 5s linear infinite;pointer-events:none}
@@ -101,7 +101,7 @@ p{line-height:1.85 !important}
 var c=document.getElementById("blueOrb");if(!c)return;
 var ctx=c.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,3),S=300;
 c.width=S*dpr;c.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reduce=false;
 var R=S/2-8,cx=S/2,cy=S/2,n=150,pts=[],g=Math.PI*(3-Math.sqrt(5));
 for(var i=0;i<n;i++){var y=1-(i/(n-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),t=g*i;pts.push({x:Math.cos(t)*r,y:y,z:Math.sin(t)*r});}
 var edges=[],seen={};
@@ -123,7 +123,7 @@ requestAnimationFrame(frame);
 </script>
 <script>
 (function(){
-var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rm=false;
 function reveal(list){list.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*0.12+"s";});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.style.transitionDelay="";},1500);}});},{threshold:.15});
 list.forEach(function(el){io.observe(el);});}

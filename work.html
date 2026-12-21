@@ -18,7 +18,7 @@ p{line-height:1.85 !important}
 .tp{text-wrap:pretty}
 </style>
 <style>
-@media (prefers-reduced-motion:no-preference){
+@media all{
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.hv{transition:opacity .8s ease,transform .5s ease,box-shadow .35s ease,border-color .35s ease}
@@ -71,7 +71,7 @@ p{line-height:1.85 !important}
 
 <script>
 (function(){
-var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rm=false;
 function reveal(list){list.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*0.12+"s";});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.style.transitionDelay="";},1500);}});},{threshold:.15});
 list.forEach(function(el){io.observe(el);});}
