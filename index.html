@@ -19,6 +19,12 @@ button{font-family:inherit}
 @media (prefers-reduced-motion: reduce){.mq{animation:none}.l,.nd{transition:none}}
 </style>
 
+<style>
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em}
+h1,h2{line-height:1.2 !important;letter-spacing:-0.02em}
+p{line-height:1.85 !important}
+.tp{text-wrap:pretty}
+</style>
 </head>
 <body>
 
@@ -37,23 +43,25 @@ button{font-family:inherit}
 <div style="padding:24px clamp(8px,3vw,40px) 40px;background:radial-gradient(ellipse at 50% 50%,rgba(232,89,12,.18),rgba(16,15,13,0) 65%)">
 <div style="position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1100 / 620">
 <svg viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
-<line class="l" x1="550" y1="310" x2="198" y2="136" stroke="#E8590C" stroke-width="2.5" id="ls0" style="stroke-dashoffset:700"/>
-<line class="l" x1="550" y1="310" x2="902" y2="136" stroke="#E8590C" stroke-width="2.5" id="ls1" style="stroke-dashoffset:700"/>
-<line class="l" x1="550" y1="310" x2="154" y2="446" stroke="#E8590C" stroke-width="2.5" id="ls2" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="176" y2="161" stroke="#E8590C" stroke-width="2.5" id="ls0" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="924" y2="161" stroke="#E8590C" stroke-width="2.5" id="ls1" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="143" y2="446" stroke="#E8590C" stroke-width="2.5" id="ls2" style="stroke-dashoffset:700"/>
 <line class="l" x1="550" y1="310" x2="946" y2="459" stroke="#E8590C" stroke-width="2.5" id="ls3" style="stroke-dashoffset:700"/>
-<line class="l" x1="550" y1="310" x2="550" y2="558" stroke="#E8590C" stroke-width="2.5" id="ls4" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="550" y2="570" stroke="#E8590C" stroke-width="2.5" id="ls4" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="550" y2="56" stroke="#E8590C" stroke-width="2.5" id="ls5" style="stroke-dashoffset:700"/>
 </svg>
 <a class="nd" href="work.html" id="ns0" style="left:0;top:0"><span>광고 레퍼런스</span><span style="font-size:.7em;font-weight:400;opacity:.8">사람 사는 이야기</span></a>
 <a class="nd" href="services.html" id="ns1" style="left:0;top:0"><span>SNS 광고대행</span><span style="font-size:.7em;font-weight:400;opacity:.8">사장님 ↔ 손님</span></a>
 <a class="nd" href="services.html" id="ns2" style="left:0;top:0"><span>들썩이가 간다</span><span style="font-size:.7em;font-weight:400;opacity:.8">동네 가게 리포터</span></a>
 <a class="nd" href="games.html" id="ns3" style="left:0;top:0"><span>게임 · 앱</span><span style="font-size:.7em;font-weight:400;opacity:.8">점과 점을 잇다</span></a>
 <a class="nd" href="contact.html" id="ns4" style="left:0;top:0"><span>문의하기</span><span style="font-size:.7em;font-weight:400;opacity:.8">contact@deulsseok.com</span></a>
+<a class="nd" href="services.html" id="ns5" style="left:0;top:0"><span>나눔 · 봉사</span><span style="font-size:.7em;font-weight:400;opacity:.8">이웃과 함께하는 동네</span></a>
 <div style="position:absolute;left:50%;top:50%;width:clamp(220px,30vw,372px);aspect-ratio:1 / 1;transform:translate(-50%,-50%)">
 <div style="position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.30),transparent 70%);filter:blur(16px)"></div>
 <canvas id="deulOrb" style="position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 0 20px rgba(232,89,12,.45))"></canvas>
 <button id="orbBtn" aria-label="들썩 오브. 눌러서 연결 메뉴 열기" style="position:absolute;inset:0;border:0;background:transparent;cursor:pointer;border-radius:50%"></button>
 </div>
-<div style="position:absolute;left:50%;top:calc(50% + clamp(130px,19vw,205px));transform:translateX(-50%);font-size:15px;letter-spacing:.14em;color:#E8590C;white-space:nowrap;min-height:22px"><span id="hint"></span></div>
+<div style="position:absolute;left:50%;top:calc(50% + clamp(96px,12vw,128px));transform:translateX(-50%);font-size:15px;letter-spacing:.14em;color:#E8590C;white-space:nowrap;min-height:22px;background:#100F0D;padding:2px 12px;border-radius:999px"><span id="hint"></span></div>
 </div>
 </div>
 
@@ -65,7 +73,7 @@ button{font-family:inherit}
 <!-- INTRO + STATS -->
 <div style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:center;padding:80px clamp(20px,5vw,64px)">
 <div style="flex:1 1 420px;max-width:560px">
-<p style="margin:0 0 28px;font-size:20px;line-height:1.75;color:#A9A296"><b style="color:#EFE9DD">들썩은 연결합니다.</b> 사장님과 손님, 이웃과 이웃, 사람과 사람 사이를 잇는 이야기를 만듭니다. 광고도, 동네 리포터도, 게임과 앱도 결국 같은 일입니다. 골목상권이 다시 들썩이도록.</p>
+<p style="margin:0 0 28px;font-size:20px;line-height:1.855;color:#A9A296"><b style="color:#EFE9DD">들썩은 연결합니다.</b> 사장님과 손님, 이웃과 이웃, 사람과 사람 사이를 잇는 이야기를 만듭니다. 광고도, 동네 리포터도, 게임과 앱도 결국 같은 일입니다. 골목상권이 다시 들썩이도록.</p>
 <a href="contact.html" style="display:inline-block;background:transparent;border:1.5px solid #E8590C;color:#E8590C;font-weight:700;padding:15px 28px;border-radius:999px">광고 문의하기 ↗</a>
 </div>
 <div style="flex:1 1 380px;max-width:560px;display:flex;flex-wrap:wrap;border:1px solid rgba(239,233,221,.22);border-radius:20px;overflow:hidden">
@@ -110,9 +118,9 @@ setHint();
 var iv=setInterval(function(){line=(line+1)%LINES.length;setHint();},550);
 setTimeout(function(){clearInterval(iv);phase=1;setHint();},1900);
 setTimeout(function(){phase=2;setHint();},3100);
-var pos=[["16%","22%"],["84%","22%"],["13%","72%"],["86%","74%"],["50%","90%"]];
+var pos=[["16%","26%"],["84%","26%"],["13%","72%"],["86%","74%"],["50%","92%"],["50%","9%"]];
 function render(){
-for(var i=0;i<5;i++){
+for(var i=0;i<6;i++){
 var nd=document.getElementById("ns"+i),ln=document.getElementById("ls"+i);
 nd.style.cssText="left:"+pos[i][0]+";top:"+pos[i][1]+";background:#1A1714;color:#EFE9DD;opacity:"+(open?1:0)+";transform:translate(-50%,-50%) scale("+(open?1:0.5)+");pointer-events:"+(open?"auto":"none")+";transition-delay:"+(open?(0.5+i*0.12):0)+"s";
 ln.style.cssText="stroke-dashoffset:"+(open?0:700)+";transition-delay:"+(open?(i*0.12):0)+"s";}
