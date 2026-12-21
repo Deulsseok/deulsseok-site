@@ -17,6 +17,21 @@ h1,h2{line-height:1.2 !important;letter-spacing:-0.02em}
 p{line-height:1.85 !important}
 .tp{text-wrap:pretty}
 </style>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.hv{transition:opacity .8s ease,transform .5s ease,box-shadow .35s ease,border-color .35s ease}
+.hv{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.hv:hover{transform:translateY(-8px);border-color:rgba(232,89,12,.75)!important;box-shadow:0 18px 50px rgba(232,89,12,.18)}
+.hd{opacity:0;transform:translateY(24px);animation:hdIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes hdIn{to{opacity:1;transform:none}}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kb{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.flt{animation:flt 4.5s ease-in-out infinite}
+.kb{animation:kb 9s ease-in-out infinite}
+}
+</style>
 </head>
 <body>
 
@@ -50,5 +65,20 @@ p{line-height:1.85 !important}
 <div style="padding:28px clamp(20px,5vw,64px);border-top:1px solid rgba(239,233,221,.12);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#A9A296"><span>들썩 · 대표: 맹진우 · 사업자등록번호: 547-17-02941</span><span>© 2026 Deulsseok. All rights reserved.</span></div>
 </div>
 
+<script>
+(function(){
+var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function reveal(list){list.forEach(function(el,i){el.classList.add("rv");el.style.transitionDelay=(i%4)*0.12+"s";});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.style.transitionDelay="";},1500);}});},{threshold:.15});
+list.forEach(function(el){io.observe(el);});}
+var hs=document.querySelectorAll("h1,h1+div,h1+div+p,h1~p");hs.forEach(function(el,i){el.classList.add("hd");el.style.animationDelay=(i*0.12)+"s";});
+var vids=[].slice.call(document.querySelectorAll("video"));
+var cols=vids.map(function(v){return v.parentNode;});
+reveal(cols);
+vids.forEach(function(v){v.classList.add("hv");v.muted=true;v.loop=true;});
+if(!rm){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.6){v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:[0,.6]});
+vids.forEach(function(v){vo.observe(v);});}
+})();
+</script>
 </body>
 </html>
