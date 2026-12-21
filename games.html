@@ -35,6 +35,14 @@ p{line-height:1.85 !important}
 .kb{animation:kb 9s ease-in-out infinite}
 }
 </style>
+<style>
+@media (prefers-reduced-motion:no-preference){
+@keyframes cfpan{0%{transform:scale(1.22) translate(3%,0)}50%{transform:scale(1.22) translate(-3%,-1.5%)}100%{transform:scale(1.22) translate(3%,0)}}
+.cfi{animation:cfpan 12s ease-in-out infinite;transform-origin:center}
+.cfw::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:cfsh 5s linear infinite;pointer-events:none}
+@keyframes cfsh{from{background-position:150% 0}to{background-position:-50% 0}}
+}
+</style>
 </head>
 <body>
 
@@ -63,7 +71,7 @@ p{line-height:1.85 !important}
 <p style="margin:0;color:#A9A296;line-height:1.85">잠깐 보고, 기억해서 그려요. 화면을 스치듯 나타났다 사라지는 패턴을 눈으로 외우고 손끝으로 되짚는 40단계 두뇌 게임입니다.</p><div style="align-self:end;display:flex;flex-wrap:wrap;gap:10px"><a href="https://play.google.com/store/apps/details?id=com.patternunlock.app" target="_blank" rel="noopener" style="border:1.5px solid #E8590C;background:#E8590C;color:#1A1714;font-weight:700;padding:12px 26px;border-radius:999px;font-size:16px;display:inline-block">Google Play ↗</a><a href="https://minion.toss.im/vJxD4Y3p" target="_blank" rel="noopener" style="border:1.5px solid #E8590C;color:#E8590C;font-weight:700;padding:12px 26px;border-radius:999px;font-size:16px;display:inline-block">토스에서 바로 플레이 ↗</a></div>
 </div>
 <div style="box-sizing:border-box;padding:40px;border:1px solid rgba(239,233,221,.22);border-radius:24px;background:#1A1714;display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:20px">
-<img src="assets/chicken-flip-screenshot.jpg" alt="Chicken Flip 플레이 화면" style="width:100%;aspect-ratio:16 / 9;object-fit:cover;align-self:center;border-radius:14px;border:1px solid rgba(232,89,12,.5);display:block">
+<div class="cfw" style="width:100%;aspect-ratio:16 / 9;align-self:center;border-radius:14px;border:1px solid rgba(232,89,12,.5);overflow:hidden;position:relative;background:#1A1714"><img class="cfi" src="assets/chicken-flip-screenshot.jpg" alt="Chicken Flip 플레이 화면" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div style="font-size:14px;letter-spacing:.12em;color:#A9A296">엔드리스 러너 · 탭 · 더블 점프 · Apps in Toss</div>
 <h2 style="margin:0;color:#E8590C;font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:44px">Chicken Flip</h2>
 <p style="margin:0;color:#A9A296;line-height:1.85">스케이트를 탄 치킨이 밤거리를 질주합니다. 탭으로 점프, 공중에서 한 번 더 탭하면 더블 점프 — 장애물을 피해 최대한 멀리 달려보세요.</p><div style="align-self:end;display:flex;flex-wrap:wrap;gap:10px"><a href="https://play.google.com/store/apps/details?id=com.deulsseok.chickenflip" target="_blank" rel="noopener" style="border:1.5px solid #E8590C;background:#E8590C;color:#1A1714;font-weight:700;padding:12px 26px;border-radius:999px;font-size:16px;display:inline-block">Google Play ↗</a></div>
@@ -118,7 +126,7 @@ list.forEach(function(el){io.observe(el);});}
 var hs=document.querySelectorAll("h1,h1+div,h1+div+p,h1~p");hs.forEach(function(el,i){el.classList.add("hd");el.style.animationDelay=(i*0.12)+"s";});
 var cards=[].slice.call(document.querySelectorAll('div[style*="subgrid"]'));
 reveal(cards);
-cards.forEach(function(c){c.classList.add("hv");var v=c.querySelector("svg,canvas");if(v)v.classList.add("flt");var im=c.querySelector("img");if(im)im.classList.add("flt");});
+cards.forEach(function(c){c.classList.add("hv");var v=c.querySelector("svg,canvas");if(v)v.classList.add("flt");var im=c.querySelector("img");});
 })();
 </script>
 </body>
