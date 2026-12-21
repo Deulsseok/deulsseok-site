@@ -1,568 +1,125 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>들썩 | 광고대행 · 게임 제작</title>
-<meta name="description" content="들썩은 소상공인을 위한 SNS 광고대행과 게임 제작을 함께하는 스튜디오입니다.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E0592A'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' fill='white' text-anchor='middle'%3E들%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>들썩 홈</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Instrument+Serif:ital@1&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FAF9F6;
-    --surface: #FFFFFF;
-    --ink: #21201C;
-    --ink-soft: #6B6A63;
-    --line: #E7E4DC;
-    --accent: #E0592A;
-    --accent-soft: #F4A45B;
-    --accent-ink: #FFFFFF;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Noto Sans KR", -apple-system, "Malgun Gothic", sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-
-  /* nav */
-  nav.topbar {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 249, 246, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav.topbar .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
-  }
-  .brand {
-    display: flex; align-items: center; gap: 8px;
-    font-family: "Pretendard", sans-serif;
-    font-weight: 800; font-size: 17px;
-    color: var(--ink); text-decoration: none;
-  }
-  .brand .mark {
-    width: 26px; height: 26px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-soft));
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 13px; font-weight: 800;
-    flex-shrink: 0;
-  }
-  nav.topbar ul {
-    display: flex; gap: 28px; list-style: none;
-  }
-  nav.topbar a.navlink {
-    color: var(--ink-soft); text-decoration: none;
-    font-size: 14.5px; font-weight: 500;
-    transition: color 0.15s ease;
-  }
-  nav.topbar a.navlink:hover { color: var(--accent); }
-  @media (max-width: 560px) { nav.topbar ul { gap: 18px; } }
-
-  /* hero */
-  header.hero {
-    position: relative;
-    padding: 108px 0 88px;
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-  }
-  header.hero::before {
-    content: "";
-    position: absolute; top: -180px; right: -160px;
-    width: 480px; height: 480px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, rgba(224,89,42,0.16), rgba(224,89,42,0) 68%);
-    pointer-events: none;
-  }
-  header.hero::after {
-    content: "";
-    position: absolute; bottom: -220px; left: -140px;
-    width: 380px; height: 380px; border-radius: 50%;
-    background: radial-gradient(circle at 60% 40%, rgba(244,164,91,0.14), rgba(244,164,91,0) 70%);
-    pointer-events: none;
-  }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 20px;
-  }
-  .eyebrow::before {
-    content: ""; width: 18px; height: 2px; background: var(--accent); border-radius: 2px;
-  }
-  h1 {
-    position: relative;
-    font-family: "Pretendard", "Noto Sans KR", sans-serif;
-    font-size: clamp(40px, 7vw, 60px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
-    margin-bottom: 22px;
-  }
-  h1 .accent-dot { color: var(--accent); }
-  .lede {
-    position: relative;
-    font-size: 19px;
-    color: var(--ink-soft);
-    max-width: 46ch;
-    margin-bottom: 32px;
-  }
-  .hero-cta {
-    position: relative;
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--ink); color: #fff;
-    font-weight: 700; font-size: 15px;
-    padding: 13px 24px; border-radius: 999px;
-    text-decoration: none;
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
-  .hero-cta svg { width: 16px; height: 16px; }
-
-  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: none; }
-  .section-head { margin-bottom: 36px; }
-  .section-num {
-    font-family: "Pretendard", sans-serif;
-    font-size: 13px; font-weight: 700; color: var(--accent);
-    letter-spacing: 0.08em; margin-bottom: 8px; display: block;
-  }
-  h2 {
-    font-family: "Pretendard", sans-serif;
-    font-size: 27px; font-weight: 800; letter-spacing: -0.01em;
-  }
-
-  .services {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 640px) { .services { grid-template-columns: 1fr; } }
-  .service-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 32px 28px;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .service-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px -20px rgba(33,32,28,0.28);
-    border-color: rgba(224,89,42,0.35);
-  }
-  .service-card .icon {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: rgba(224, 89, 42, 0.1);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
-  }
-  .service-card .icon svg { width: 22px; height: 22px; stroke: var(--accent); }
-  .service-card .tag {
-    display: inline-block;
-    font-size: 12px; font-weight: 700; color: var(--accent);
-    background: rgba(224, 89, 42, 0.08);
-    border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
-  }
-  .service-card h3 {
-    font-family: "Pretendard", sans-serif;
-    font-size: 20px; font-weight: 700; margin-bottom: 10px;
-  }
-  .service-card p { color: var(--ink-soft); font-size: 15px; }
-  .service-card ul { margin-top: 14px; padding-left: 0; list-style: none; color: var(--ink-soft); font-size: 14.5px; }
-  .service-card li { margin-bottom: 7px; padding-left: 20px; position: relative; }
-  .service-card li::before {
-    content: ""; position: absolute; left: 2px; top: 8px;
-    width: 5px; height: 5px; border-radius: 50%; background: var(--accent-soft);
-  }
-
-  .about-body { color: var(--ink-soft); font-size: 16px; max-width: 62ch; }
-  .about-body p + p { margin-top: 14px; }
-
-  .ads-intro { color: var(--ink-soft); font-size: 16px; max-width: 60ch; margin-bottom: 32px; }
-  .ads-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-  @media (max-width: 900px) { .ads-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .ads-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
-  .ad-card {
-    position: relative;
-    border-radius: 14px; overflow: hidden;
-    background: #17140f;
-    aspect-ratio: 9 / 16;
-    box-shadow: 0 14px 30px -18px rgba(33,32,28,0.4);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .ad-card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -16px rgba(33,32,28,0.5); }
-  .ad-card video {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .ad-card .ad-num {
-    position: absolute; top: 10px; left: 10px;
-    font-size: 11px; font-weight: 700; color: #fff;
-    background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
-    border-radius: 999px; padding: 3px 10px;
-    pointer-events: none;
-  }
-
-  .stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    margin-top: 40px;
-  }
-  @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
-  .stat {
-    border-left: 2px solid var(--accent-soft); padding-left: 16px;
-  }
-  .stat .num {
-    font-family: "Pretendard", sans-serif; font-size: 26px; font-weight: 800; color: var(--ink);
-    display: block; margin-bottom: 4px;
-  }
-  .stat .label { font-size: 13.5px; color: var(--ink-soft); }
-
-  .contact-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 36px 32px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px; flex-wrap: wrap;
-  }
-  .contact-card p { color: var(--ink-soft); font-size: 15px; }
-  .contact-card a.mail-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--accent); color: #fff; text-decoration: none;
-    font-weight: 700; font-size: 15px;
-    padding: 12px 22px; border-radius: 999px;
-    transition: transform 0.15s ease, background 0.15s ease;
-    white-space: nowrap;
-  }
-  .contact-card a.mail-btn:hover { background: #c94a20; transform: translateY(-1px); }
-  .contact-card a.mail-btn svg { width: 16px; height: 16px; }
-
-  /* game showcase — full bleed cinematic band */
-  .showcase {
-    position: relative;
-    background: radial-gradient(120% 140% at 15% 0%, #35281c 0%, #201b16 42%, #17140f 100%);
-    color: #F3EEE6;
-    padding: 96px 0;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .showcase::before {
-    content: "";
-    position: absolute; top: -140px; right: 8%;
-    width: 520px; height: 520px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(224,89,42,0.28), rgba(224,89,42,0) 70%);
-    pointer-events: none;
-  }
-  .showcase .section-head { margin-bottom: 64px; }
-  .showcase .eyebrow { color: var(--accent-soft); }
-  .showcase .eyebrow::before { background: var(--accent-soft); }
-  .showcase h2.section-title {
-    font-family: "Pretendard", sans-serif;
-    font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.01em;
-    color: #fff;
-  }
-
-  .game-row {
-    position: relative;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-  }
-  .game-row + .game-row {
-    margin-top: 80px; padding-top: 80px;
-    border-top: 1px solid rgba(255,255,255,0.09);
-  }
-  .game-row.reverse .media { order: 2; }
-  @media (max-width: 760px) {
-    .game-row { grid-template-columns: 1fr; }
-    .game-row.reverse .media { order: 0; }
-  }
-  .game-row h3.title {
-    font-family: "Pretendard", sans-serif;
-    font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.01em;
-    color: #fff; margin-bottom: 16px;
-  }
-  .showcase-icon {
-    width: 52px; height: 52px; border-radius: 14px; overflow: hidden;
-    display: block; margin-bottom: 22px;
-    box-shadow: 0 12px 28px -10px rgba(0,0,0,0.55);
-  }
-  .showcase-icon img { width: 100%; height: 100%; display: block; }
-  .showcase p.desc {
-    color: #C9C2B6; font-size: 16px; max-width: 44ch; margin-bottom: 26px;
-  }
-  .showcase-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-  .showcase-tags span {
-    font-size: 13px; font-weight: 600; color: #F3EEE6;
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 999px; padding: 6px 14px;
-  }
-  .showcase-cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: #fff; text-decoration: none; font-weight: 700; font-size: 14.5px;
-    border-bottom: 1px solid var(--accent-soft); padding-bottom: 2px;
-    transition: color 0.15s ease;
-  }
-  .showcase-cta:hover { color: var(--accent-soft); }
-  .showcase-cta svg { width: 15px; height: 15px; }
-
-  .phones {
-    position: relative; height: 420px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .phone {
-    position: absolute;
-    width: 190px; aspect-ratio: 9 / 19.5;
-    border-radius: 30px;
-    background: #0c0b09;
-    padding: 8px;
-    box-shadow: 0 40px 70px -24px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
-  }
-  .phone .screen {
-    width: 100%; height: 100%; border-radius: 22px; overflow: hidden;
-    background: #EDEDE8;
-  }
-  .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .phone.back {
-    transform: rotate(-9deg) translate(-64px, 6px);
-    filter: brightness(0.75);
-  }
-  .phone.front {
-    transform: rotate(6deg) translate(46px, -10px);
-    z-index: 2;
-  }
-  @media (max-width: 760px) {
-    .phones { height: 340px; }
-    .phone { width: 156px; }
-    .phone.back { transform: rotate(-9deg) translate(-46px, 10px); }
-    .phone.front { transform: rotate(6deg) translate(38px, -6px); }
-  }
-
-  .media { position: relative; }
-  .browser-frame {
-    position: relative;
-    border-radius: 16px; overflow: hidden;
-    background: #100e0b;
-    box-shadow: 0 40px 70px -24px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
-    transform: rotate(-1.6deg);
-  }
-  .browser-frame .chrome {
-    display: flex; align-items: center; gap: 6px;
-    padding: 10px 14px;
-    background: #1a1712;
-  }
-  .browser-frame .chrome span {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: rgba(255,255,255,0.18);
-  }
-  .browser-frame .screen {
-    aspect-ratio: 16 / 9.4; background: #EDEDE8; overflow: hidden;
-  }
-  .browser-frame .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .browser-frame .glow {
-    position: absolute; inset: -30px; z-index: -1;
-    background: radial-gradient(circle at 70% 30%, rgba(224,89,42,0.22), rgba(224,89,42,0) 65%);
-  }
-
-  footer {
-    padding: 40px 0 60px;
-    color: var(--ink-soft);
-    font-size: 13px;
-  }
-  footer .biz-line { margin-bottom: 4px; }
-
-  [data-reveal] {
-    opacity: 0; transform: translateY(14px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.mq{display:flex;width:max-content;animation:mq 30s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.l{stroke-dasharray:700;transition:stroke-dashoffset .9s ease}
+.nd{position:absolute;display:flex;flex-direction:column;gap:2px;align-items:center;padding:12px 22px;border-radius:999px;border:1.5px solid #E8590C;font-weight:700;font-size:clamp(11px,1.6vw,17px);transition:opacity .5s,transform .5s;white-space:nowrap}
+.nd:hover{background:#E8590C !important;color:#100F0D !important}
+@media (prefers-reduced-motion: reduce){.mq{animation:none}.l,.nd{transition:none}}
 </style>
+
 </head>
 <body>
 
-<nav class="topbar">
-  <div class="wrap">
-    <a href="#top" class="brand"><span class="mark">들</span>들썩</a>
-    <ul>
-      <li><a class="navlink" href="#about">소개</a></li>
-      <li><a class="navlink" href="#services">사업 영역</a></li>
-      <li><a class="navlink" href="#ads">광고 레퍼런스</a></li>
-      <li><a class="navlink" href="#game">게임</a></li>
-      <li><a class="navlink" href="#contact">연락처</a></li>
-    </ul>
-  </div>
-</nav>
+<div style="background:#100F0D;color:#EFE9DD;font-family:'Noto Sans KR',sans-serif;overflow:hidden">
 
-<div class="wrap">
-  <header class="hero" id="top">
-    <p class="eyebrow">Deulsseok Studio</p>
-    <h1>들썩<span class="accent-dot">.</span></h1>
-    <p class="lede">소상공인의 SNS 광고를 대행하고, 직접 게임도 만듭니다.<br>골목상권이 들썩이도록, 작은 브랜드의 이야기를 재미있게 풀어냅니다.</p>
-    <a class="hero-cta" href="#contact">
-      문의하기
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-  </header>
-
-  <section id="about" data-reveal>
-    <div class="section-head">
-      <span class="section-num">01 · About</span>
-      <h2>소개</h2>
-    </div>
-    <div class="about-body">
-      <p>들썩은 소상공인을 위한 SNS 광고 콘텐츠 제작·운영을 핵심 사업으로 하는 스튜디오입니다. 지역 경제와 골목상권이 다시 활기를 띠는 데 보탬이 되고자, 기획부터 제작, 게재까지 광고 전 과정을 함께합니다.</p>
-      <p>광고 사업과 나란히, 직접 게임을 기획하고 만드는 것도 들썩의 또 다른 축입니다. 두뇌 게임 "패턴잠금해제"를 시작으로, 가볍게 즐길 수 있는 캐주얼 게임들을 선보이고 있습니다.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><span class="num">2</span><span class="label">사업 영역 · 광고 &amp; 게임</span></div>
-      <div class="stat"><span class="num">1:1</span><span class="label">소상공인 맞춤 기획</span></div>
-      <div class="stat"><span class="num">2026</span><span class="label">스튜디오 시작</span></div>
-    </div>
-  </section>
-
-  <section id="services" data-reveal>
-    <div class="section-head">
-      <span class="section-num">02 · Services</span>
-      <h2>사업 영역</h2>
-    </div>
-    <div class="services">
-      <div class="service-card">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M7 13v5a2 2 0 0 0 2 2h1v-6"/></svg>
-        </div>
-        <span class="tag">Advertising</span>
-        <h3>SNS 광고대행</h3>
-        <p>소상공인의 규모와 예산에 맞춘 광고 기획·제작·운영 대행 서비스입니다.</p>
-        <ul>
-          <li>SNS 광고 콘텐츠 기획 및 제작</li>
-          <li>광고 게재 및 운영 대행</li>
-          <li>경영 컨설팅 · 인테리어 자문</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18.5" cy="14.5" r="1"/></svg>
-        </div>
-        <span class="tag">Game</span>
-        <h3>게임 제작</h3>
-        <p>가볍고 재미있게 즐길 수 있는 모바일 캐주얼 게임을 기획하고 개발합니다.</p>
-        <ul>
-          <li>모바일 게임 기획 및 개발</li>
-          <li>대표작: 패턴잠금해제, Chicken Flip</li>
-          <li>Google Play · Toss 등 멀티 플랫폼 배포</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="ads" data-reveal>
-    <div class="section-head">
-      <span class="section-num">03 · Ads Reference</span>
-      <h2>SNS 광고 레퍼런스</h2>
-    </div>
-    <p class="ads-intro">들썩이 소상공인을 위해 기획·제작한 SNS 광고 영상 일부입니다. 클릭해서 재생해보세요.</p>
-    <div class="ads-grid">
-      <div class="ad-card"><span class="ad-num">01</span><video src="assets/ads/ad-1.mp4" controls preload="metadata" playsinline></video></div>
-      <div class="ad-card"><span class="ad-num">02</span><video src="assets/ads/ad-2.mp4" controls preload="metadata" playsinline></video></div>
-      <div class="ad-card"><span class="ad-num">03</span><video src="assets/ads/ad-3.mp4" controls preload="metadata" playsinline></video></div>
-      <div class="ad-card"><span class="ad-num">04</span><video src="assets/ads/ad-4.mp4" controls preload="metadata" playsinline></video></div>
-    </div>
-  </section>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,64px)">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;font-family:'Black Han Sans',sans-serif;font-size:28px"><span style="width:36px;height:36px;border-radius:50%;background:#E8590C"></span>들썩</a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;color:#A9A296"><a href="work.html">광고 레퍼런스</a><a href="services.html">하는 일</a><a href="games.html">게임 · 앱</a></div>
+<a href="contact.html" style="background:transparent;border:1.5px solid #E8590C;color:#E8590C;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px">문의하기 ↗</a>
 </div>
 
-<section class="showcase" id="game" data-reveal>
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Our Games</p>
-      <h2 class="section-title">우리가 만든 게임</h2>
-    </div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);border-top:1px solid rgba(239,233,221,.12);font-size:13px;letter-spacing:.14em;color:#A9A296">
+<span>CONNECT / 사람과 사람, 가게와 동네를 잇는 스튜디오</span><span>관계 · 연결 · 소통</span></div>
 
-    <div class="game-row">
-      <div>
-        <span class="showcase-icon"><img src="assets/pattern-unlock-icon.png" alt="패턴잠금해제 아이콘"></span>
-        <h3 class="title">패턴잠금해제</h3>
-        <p class="desc">잠깐 보고, 기억해서 그려요. 화면을 스치듯 나타났다 사라지는 패턴을 눈으로 외우고 손끝으로 되짚는 40단계 두뇌 게임입니다.</p>
-        <div class="showcase-tags">
-          <span>40단계 · 두뇌 게임</span>
-          <span>패턴 암기</span>
-          <span>Google Play · Toss</span>
-        </div>
-        <a class="showcase-cta" href="#contact">
-          이 게임처럼 우리 브랜드도 만들고 싶다면
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="media phones">
-        <div class="phone back"><div class="screen"><img src="assets/pattern-unlock-screenshot-2.png" alt="패턴잠금해제 플레이 화면 2"></div></div>
-        <div class="phone front"><div class="screen"><img src="assets/pattern-unlock-screenshot.png" alt="패턴잠금해제 플레이 화면 1"></div></div>
-      </div>
-    </div>
-
-    <div class="game-row reverse">
-      <div>
-        <h3 class="title">Chicken Flip</h3>
-        <p class="desc">스케이트를 탄 치킨이 밤거리를 질주합니다. 탭으로 점프, 공중에서 한 번 더 탭하면 더블 점프 — 장애물을 피해 최대한 멀리 달려보세요.</p>
-        <div class="showcase-tags">
-          <span>엔드리스 러너</span>
-          <span>탭 · 더블 점프</span>
-          <span>Apps in Toss</span>
-        </div>
-        <a class="showcase-cta" href="#contact">
-          이 게임처럼 우리 브랜드도 만들고 싶다면
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="media">
-        <div class="browser-frame">
-          <div class="glow"></div>
-          <div class="chrome"><span></span><span></span><span></span></div>
-          <div class="screen"><img src="assets/chicken-flip-screenshot.jpg" alt="Chicken Flip 플레이 화면"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-  <section id="contact" data-reveal>
-    <div class="section-head">
-      <span class="section-num">04 · Contact</span>
-      <h2>연락처</h2>
-    </div>
-    <div class="contact-card">
-      <p>광고 문의부터 게임 협업까지,<br>가볍게 메일 한 통 남겨주세요.</p>
-      <a class="mail-btn" href="mailto:contact@deulsseok.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-        contact@deulsseok.com
-      </a>
-    </div>
-  </section>
+<!-- ORB STAGE -->
+<div style="padding:24px clamp(8px,3vw,40px) 40px;background:radial-gradient(ellipse at 50% 50%,rgba(232,89,12,.18),rgba(16,15,13,0) 65%)">
+<div style="position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1100 / 620">
+<svg viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<line class="l" x1="550" y1="310" x2="198" y2="136" stroke="#E8590C" stroke-width="2.5" id="ls0" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="902" y2="136" stroke="#E8590C" stroke-width="2.5" id="ls1" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="154" y2="446" stroke="#E8590C" stroke-width="2.5" id="ls2" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="946" y2="459" stroke="#E8590C" stroke-width="2.5" id="ls3" style="stroke-dashoffset:700"/>
+<line class="l" x1="550" y1="310" x2="550" y2="558" stroke="#E8590C" stroke-width="2.5" id="ls4" style="stroke-dashoffset:700"/>
+</svg>
+<a class="nd" href="work.html" id="ns0" style="left:0;top:0"><span>광고 레퍼런스</span><span style="font-size:.7em;font-weight:400;opacity:.8">사람 사는 이야기</span></a>
+<a class="nd" href="services.html" id="ns1" style="left:0;top:0"><span>SNS 광고대행</span><span style="font-size:.7em;font-weight:400;opacity:.8">사장님 ↔ 손님</span></a>
+<a class="nd" href="services.html" id="ns2" style="left:0;top:0"><span>들썩이가 간다</span><span style="font-size:.7em;font-weight:400;opacity:.8">동네 가게 리포터</span></a>
+<a class="nd" href="games.html" id="ns3" style="left:0;top:0"><span>게임 · 앱</span><span style="font-size:.7em;font-weight:400;opacity:.8">점과 점을 잇다</span></a>
+<a class="nd" href="contact.html" id="ns4" style="left:0;top:0"><span>문의하기</span><span style="font-size:.7em;font-weight:400;opacity:.8">contact@deulsseok.com</span></a>
+<div style="position:absolute;left:50%;top:50%;width:clamp(220px,30vw,372px);aspect-ratio:1 / 1;transform:translate(-50%,-50%)">
+<div style="position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.30),transparent 70%);filter:blur(16px)"></div>
+<canvas id="deulOrb" style="position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 0 20px rgba(232,89,12,.45))"></canvas>
+<button id="orbBtn" aria-label="들썩 오브. 눌러서 연결 메뉴 열기" style="position:absolute;inset:0;border:0;background:transparent;cursor:pointer;border-radius:50%"></button>
+</div>
+<div style="position:absolute;left:50%;top:calc(50% + clamp(130px,19vw,205px));transform:translateX(-50%);font-size:15px;letter-spacing:.14em;color:#E8590C;white-space:nowrap;min-height:22px"><span id="hint"></span></div>
+</div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <p class="biz-line">들썩 · 대표: 맹진우</p>
-    <p class="biz-line">사업자등록번호: 547-17-02941</p>
-    <p>&copy; 2026 Deulsseok. All rights reserved.</p>
-  </div>
-</footer>
+<!-- ORANGE BAND -->
+<div style="background:#100F0D;color:#E8590C;border-top:1px solid rgba(239,233,221,.12);border-bottom:1px solid rgba(239,233,221,.12);padding:22px 0;font-family:'Black Han Sans',sans-serif;font-size:clamp(32px,5vw,64px);white-space:nowrap;overflow:hidden">
+<div class="mq"><div><span>CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span><span>CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span></div><div aria-hidden="true"><span>CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span><span>CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span></div></div>
+</div>
+
+<!-- INTRO + STATS -->
+<div style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:center;padding:80px clamp(20px,5vw,64px)">
+<div style="flex:1 1 420px;max-width:560px">
+<p style="margin:0 0 28px;font-size:20px;line-height:1.75;color:#A9A296"><b style="color:#EFE9DD">들썩은 연결합니다.</b> 사장님과 손님, 이웃과 이웃, 사람과 사람 사이를 잇는 이야기를 만듭니다. 광고도, 동네 리포터도, 게임과 앱도 결국 같은 일입니다. 골목상권이 다시 들썩이도록.</p>
+<a href="contact.html" style="display:inline-block;background:transparent;border:1.5px solid #E8590C;color:#E8590C;font-weight:700;padding:15px 28px;border-radius:999px">광고 문의하기 ↗</a>
+</div>
+<div style="flex:1 1 380px;max-width:560px;display:flex;flex-wrap:wrap;border:1px solid rgba(239,233,221,.22);border-radius:20px;overflow:hidden">
+<div style="flex:1 1 50%;box-sizing:border-box;padding:28px;border-right:1px solid rgba(239,233,221,.12);border-bottom:1px solid rgba(239,233,221,.12)"><div style="font-family:'Black Han Sans',sans-serif;font-size:52px;color:#E8590C">관계</div><div style="font-size:13px;letter-spacing:.1em;color:#A9A296;margin-top:6px">사람 사는 이야기에서 시작합니다</div></div>
+<div style="flex:1 1 50%;box-sizing:border-box;padding:28px;border-bottom:1px solid rgba(239,233,221,.12)"><div style="font-family:'Black Han Sans',sans-serif;font-size:52px;color:#E8590C">연결</div><div style="font-size:13px;letter-spacing:.1em;color:#A9A296;margin-top:6px">가게와 손님, 이웃과 이웃을 잇습니다</div></div>
+<div style="flex:1 1 50%;box-sizing:border-box;padding:28px;border-right:1px solid rgba(239,233,221,.12)"><div style="font-family:'Black Han Sans',sans-serif;font-size:52px;color:#E8590C">소통</div><div style="font-size:13px;letter-spacing:.1em;color:#A9A296;margin-top:6px">일방통행이 아닌 오가는 대화</div></div>
+<div style="flex:1 1 50%;box-sizing:border-box;padding:28px"><div style="font-family:'Black Han Sans',sans-serif;font-size:52px;color:#E8590C">이야기</div><div style="font-size:13px;letter-spacing:.1em;color:#A9A296;margin-top:6px">작은 브랜드의 이야기를 재미있게</div></div>
+</div>
+</div>
+
+<div style="padding:28px clamp(20px,5vw,64px);border-top:1px solid rgba(239,233,221,.12);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px;color:#A9A296"><span>들썩 · 대표: 맹진우 · 사업자등록번호: 547-17-02941</span><span>© 2026 Deulsseok. All rights reserved.</span></div>
+</div>
 
 <script>
-  var revealEls = document.querySelectorAll('[data-reveal]');
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(function(el) { io.observe(el); });
+(function(){
+var LINES=["텐션 끌어올리는 중...","어색한 침묵 원천 차단 중...","분위기 스캔 완료..."];
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var canvas=document.getElementById("deulOrb");
+var ctx=canvas.getContext("2d");
+var dpr=Math.min(window.devicePixelRatio||1,3),S=372;
+canvas.width=S*dpr;canvas.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+var R=S/2-10,cx=S/2,cy=S/2,n=160,pts=[],golden=Math.PI*(3-Math.sqrt(5));
+for(var i=0;i<n;i++){var y=1-(i/(n-1))*2,rY=Math.sqrt(Math.max(0,1-y*y)),th=golden*i;pts.push({x0:Math.cos(th)*rY,y0:y,z0:Math.sin(th)*rY});}
+var edges=[];
+for(var a=0;a<n;a++){var d=[];for(var b=0;b<n;b++){if(a===b)continue;var dx=pts[a].x0-pts[b].x0,dy=pts[a].y0-pts[b].y0,dz=pts[a].z0-pts[b].z0;d.push({j:b,d:dx*dx+dy*dy+dz*dz});}
+d.sort(function(p,q){return p.d-q.d;});
+for(var k=0;k<3;k++){var pr=a<d[k].j?[a,d[k].j]:[d[k].j,a];var dup=false;for(var e=0;e<edges.length;e++){if(edges[e][0]===pr[0]&&edges[e][1]===pr[1]){dup=true;break;}}if(!dup)edges.push(pr);}}
+var rotY=0,baseRotX=0.4,rotX=baseRotX,speed=reduce?0.009*0.35:0.009,wobbleT=Math.random()*10,wobbleSpeed=reduce?0.004:0.011,lastT=null;
+function frame(ts){
+if(lastT==null)lastT=ts;var dt=Math.min(ts-lastT,100)/(1000/60);lastT=ts;
+rotY+=speed*dt;wobbleT+=wobbleSpeed*dt;rotX=baseRotX+Math.sin(wobbleT)*0.3;var rotZ=Math.sin(wobbleT*0.6+1.4)*0.14;
+ctx.clearRect(0,0,S,S);ctx.save();ctx.translate(cx,cy);ctx.rotate(rotZ);ctx.translate(-cx,-cy);
+var cY=Math.cos(rotY),sY=Math.sin(rotY),cX=Math.cos(rotX),sX=Math.sin(rotX);
+var pj=pts.map(function(p){var x1=p.x0*cY-p.z0*sY,z1=p.x0*sY+p.z0*cY,y2=p.y0*cX-z1*sX,z2=p.y0*sX+z1*cX,pe=1/(1.9-z2*0.8);return{x:cx+x1*R*pe*0.92,y:cy+y2*R*pe*0.92,z:z2};});
+edges.forEach(function(e){var p1=pj[e[0]],p2=pj[e[1]],dp=(p1.z+p2.z)/2,al=0.06+Math.max(0,(dp+1)/2)*0.24;ctx.strokeStyle="rgba(232,89,12,"+al.toFixed(3)+")";ctx.lineWidth=0.7;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();});
+pj.map(function(_,i){return i;}).sort(function(a,b){return pj[a].z-pj[b].z;}).forEach(function(i){var p=pj[i],dp=(p.z+1)/2;ctx.beginPath();ctx.fillStyle="rgba(255,178,122,"+(0.3+dp*0.6).toFixed(3)+")";ctx.shadowColor="rgba(232,89,12,0.55)";ctx.shadowBlur=dp*5;ctx.arc(p.x,p.y,1.3+dp*1.9,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;});
+ctx.restore();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+var phase=0,line=0,open=false,hint=document.getElementById("hint");
+function setHint(){hint.textContent=phase===0?LINES[line]:phase===1?"준비 완료!":(open?"이름을 눌러 이동하세요":"오브를 눌러보세요");}
+setHint();
+var iv=setInterval(function(){line=(line+1)%LINES.length;setHint();},550);
+setTimeout(function(){clearInterval(iv);phase=1;setHint();},1900);
+setTimeout(function(){phase=2;setHint();},3100);
+var pos=[["16%","22%"],["84%","22%"],["13%","72%"],["86%","74%"],["50%","90%"]];
+function render(){
+for(var i=0;i<5;i++){
+var nd=document.getElementById("ns"+i),ln=document.getElementById("ls"+i);
+nd.style.cssText="left:"+pos[i][0]+";top:"+pos[i][1]+";background:#1A1714;color:#EFE9DD;opacity:"+(open?1:0)+";transform:translate(-50%,-50%) scale("+(open?1:0.5)+");pointer-events:"+(open?"auto":"none")+";transition-delay:"+(open?(0.5+i*0.12):0)+"s";
+ln.style.cssText="stroke-dashoffset:"+(open?0:700)+";transition-delay:"+(open?(i*0.12):0)+"s";}
+setHint();}
+document.getElementById("orbBtn").addEventListener("click",function(){open=!open;render();});
+render();
+})();
 </script>
-
 </body>
 </html>
