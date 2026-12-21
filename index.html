@@ -16,6 +16,7 @@ button{font-family:inherit}
 .l{stroke-dasharray:700;transition:stroke-dashoffset .9s ease}
 .nd{position:absolute;display:flex;flex-direction:column;gap:3px;align-items:center;padding:13px 24px;border-radius:999px;border:1.5px solid #E8590C;font-weight:700;font-size:clamp(14px,1.7vw,19px);transition:opacity .5s,transform .5s;white-space:nowrap}
 .nd:hover{background:#E8590C !important;color:#100F0D !important}
+@media (max-width:760px){.nd{padding:10px 16px;font-size:14px;gap:2px}}
 @media (prefers-reduced-motion: reduce){.mq{animation:none}.l,.nd{transition:none}}
 </style>
 
@@ -41,8 +42,8 @@ p{line-height:1.85 !important}
 
 <!-- ORB STAGE -->
 <div style="padding:24px clamp(8px,3vw,40px) 40px;background:radial-gradient(ellipse at 50% 50%,rgba(232,89,12,.18),rgba(16,15,13,0) 65%)">
-<div style="position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1100 / 620">
-<svg viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<div id="stage" style="position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1100 / 620">
+<svg id="lsvg" viewBox="0 0 1100 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
 <line class="l" x1="550" y1="310" x2="176" y2="161" stroke="#E8590C" stroke-width="2.5" id="ls0" style="stroke-dashoffset:700"/>
 <line class="l" x1="550" y1="310" x2="924" y2="161" stroke="#E8590C" stroke-width="2.5" id="ls1" style="stroke-dashoffset:700"/>
 <line class="l" x1="550" y1="310" x2="143" y2="446" stroke="#E8590C" stroke-width="2.5" id="ls2" style="stroke-dashoffset:700"/>
@@ -56,7 +57,7 @@ p{line-height:1.85 !important}
 <a class="nd" href="games.html" id="ns3" style="left:0;top:0"><span>게임 · 앱</span><span style="font-size:.8em;font-weight:400;opacity:.9">즐거움을 잇다</span></a>
 <a class="nd" href="contact.html" id="ns4" style="left:0;top:0"><span>문의하기</span><span style="font-size:.8em;font-weight:400;opacity:.9">contact@deulsseok.com</span></a>
 <a class="nd" href="services.html" id="ns5" style="left:0;top:0"><span>나눔 · 봉사</span><span style="font-size:.8em;font-weight:400;opacity:.9">이웃과 함께하는 동네</span></a>
-<div style="position:absolute;left:50%;top:50%;width:clamp(220px,30vw,372px);aspect-ratio:1 / 1;transform:translate(-50%,-50%)">
+<div id="orbWrap" style="position:absolute;left:50%;top:50%;width:clamp(220px,30vw,372px);aspect-ratio:1 / 1;transform:translate(-50%,-50%)">
 <div style="position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.30),transparent 70%);filter:blur(16px)"></div>
 <canvas id="deulOrb" style="position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 0 20px rgba(232,89,12,.45))"></canvas>
 <button id="orbBtn" aria-label="들썩 오브. 눌러서 연결 메뉴 열기" style="position:absolute;inset:0;border:0;background:transparent;cursor:pointer;border-radius:50%"></button>
@@ -118,7 +119,21 @@ var IDLE=["가운데를 눌러 들썩여 보세요","눌러보세요, 동네가 
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function setHint(){if(phase<2){hint.textContent="";return;}var k=open?"o":"i";if(k!==curKey){curKey=k;cur=pick(open?OPENED:IDLE);}hint.textContent=cur;}
 setHint();
-var pos=[["16%","26%"],["84%","26%"],["13%","72%"],["86%","74%"],["50%","91%"],["50%","9%"]];
+var posD=[["16%","26%"],["84%","26%"],["13%","72%"],["86%","74%"],["50%","91%"],["50%","9%"]];
+var linD=[[176,161],[924,161],[143,446],[946,459],[550,570],[550,56]];
+var posM=[["27%","8%"],["73%","8%"],["27%","92%"],["73%","92%"],["50%","19%"],["50%","81%"]];
+var linM=[[108,46],[292,46],[108,534],[292,534],[200,110],[200,470]];
+var pos=posD,mob=false;
+function layout(){
+mob=window.innerWidth<=760;pos=mob?posM:posD;
+var st=document.getElementById("stage"),sv=document.getElementById("lsvg"),ow=document.getElementById("orbWrap");
+st.style.aspectRatio=mob?"400 / 580":"1100 / 620";
+sv.setAttribute("viewBox",mob?"0 0 400 580":"0 0 1100 620");
+ow.style.width=mob?"200px":"";
+var c=mob?[200,290]:[550,310],L=mob?linM:linD;
+for(var i=0;i<6;i++){var ln=document.getElementById("ls"+i);ln.setAttribute("x1",c[0]);ln.setAttribute("y1",c[1]);ln.setAttribute("x2",L[i][0]);ln.setAttribute("y2",L[i][1]);}
+}
+layout();window.addEventListener("resize",function(){layout();render();});
 function render(){
 for(var i=0;i<6;i++){
 var nd=document.getElementById("ns"+i),ln=document.getElementById("ls"+i);
