@@ -33,6 +33,9 @@ p{line-height:1.85 !important}
 }
 </style>
 <style>@media (max-width:600px){.hd2{gap:14px 12px !important}.nv{order:3;width:100%;justify-content:space-between;gap:0 !important;font-size:15px !important}.hc{padding:9px 18px !important;font-size:14px !important}}</style>
+<style>.hv.act{transform:translateY(-8px);border-color:rgba(232,89,12,.75)!important;box-shadow:0 18px 50px rgba(232,89,12,.18)}
+.hv:active{border-color:rgba(232,89,12,.75)!important}
+</style>
 </head>
 <body>
 
@@ -80,6 +83,17 @@ vids.forEach(function(v){v.classList.add("hv");v.muted=true;v.loop=true;});
 if(!rm){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.6){v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:[0,.6]});
 vids.forEach(function(v){vo.observe(v);});}
 })();
+</script>
+<script>
+(function(){
+var t=[].slice.call(document.querySelectorAll(".hv"));
+if(!t.length||!window.IntersectionObserver)return;
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("act",e.isIntersecting);});},{rootMargin:"-38% 0px -38% 0px",threshold:0});
+t.forEach(function(el){io2.observe(el);});
+})();
+</script>
+<script>
+document.addEventListener("touchstart",function(){[].slice.call(document.querySelectorAll("video")).forEach(function(v){var r=v.getBoundingClientRect();if(r.top<innerHeight*0.8&&r.bottom>innerHeight*0.2&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});},{once:true,passive:true});
 </script>
 </body>
 </html>
