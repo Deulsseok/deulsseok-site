@@ -75,7 +75,7 @@ p{line-height:1.85 !important}
 
 <!-- ORANGE BAND -->
 <div style="background:#100F0D;color:#E8590C;border-top:1px solid rgba(239,233,221,.12);border-bottom:1px solid rgba(239,233,221,.12);padding:22px 0;font-family:'Black Han Sans',sans-serif;font-size:clamp(32px,5vw,64px);white-space:nowrap;overflow:hidden">
-<div class="mq"><div><span>PLAY ✦ CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span><span>PLAY ✦ CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span></div><div aria-hidden="true"><span>PLAY ✦ CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span><span>PLAY ✦ CONNECT ✦ 관계 ✦ 연결 ✦ 소통 ✦ </span></div></div>
+<div class="mq"><div><span>요즘 누가 광고를 그렇게 해 ✦ AI 광고엔 진심이 없다 ✦ 사진도 그게 뭐야, 제대로 좀 해보자 ✦ 나라도 제대로 만들자 ✦ 연결 ✦ 소통 ✦ PLAY ✦ </span><span>요즘 누가 광고를 그렇게 해 ✦ AI 광고엔 진심이 없다 ✦ 사진도 그게 뭐야, 제대로 좀 해보자 ✦ 나라도 제대로 만들자 ✦ 연결 ✦ 소통 ✦ PLAY ✦ </span></div><div aria-hidden="true"><span>요즘 누가 광고를 그렇게 해 ✦ AI 광고엔 진심이 없다 ✦ 사진도 그게 뭐야, 제대로 좀 해보자 ✦ 나라도 제대로 만들자 ✦ 연결 ✦ 소통 ✦ PLAY ✦ </span><span>요즘 누가 광고를 그렇게 해 ✦ AI 광고엔 진심이 없다 ✦ 사진도 그게 뭐야, 제대로 좀 해보자 ✦ 나라도 제대로 만들자 ✦ 연결 ✦ 소통 ✦ PLAY ✦ </span></div></div>
 </div>
 
 <!-- INTRO + STATS -->
@@ -121,7 +121,7 @@ pj.map(function(_,i){return i;}).sort(function(a,b){return pj[a].z-pj[b].z;}).fo
 ctx.restore();requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 var phase=2,line=0,open=false,hint=document.getElementById("hint");
-var IDLE=["가운데를 눌러 들썩여 보세요","눌러보세요, 동네가 들썩입니다","여기, 한 번만 눌러보세요","연결은 한 번의 터치에서 시작됩니다"],OPENED=["아무거나 눌러보세요. 이유는 없습니다","그냥 눌러보세요","끌리는 대로, 아무 이유 없이"],cur="",curKey="";
+var IDLE=["가운데를 눌러 들썩여 보세요","눌러보세요, 동네가 들썩입니다","여기, 한 번만 눌러보세요","연결은 한 번의 터치에서 시작됩니다","광고는 못 믿어도 이건 눌러보세요","진심은 눌러야 보입니다","AI는 못 누릅니다. 사람만 눌러요","설마 안 누르고 가시게요?","한 번 누른다고 결제되진 않습니다"],OPENED=["아무거나 눌러보세요. 이유는 없습니다","그냥 눌러보세요","끌리는 대로, 아무 이유 없이","어디든 연결됩니다. 진심으로","광고 말고, 사람 이야기 보러 가세요"],cur="",curKey="";
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function setHint(){if(phase<2){hint.textContent="";return;}var k=open?"o":"i";if(k!==curKey){curKey=k;cur=pick(open?OPENED:IDLE);}hint.textContent=cur;}
 setHint();
