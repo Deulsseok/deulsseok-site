@@ -126,13 +126,13 @@ t.forEach(function(el){io2.observe(el);});
 document.addEventListener("touchstart",function(){[].slice.call(document.querySelectorAll("video")).forEach(function(v){var r=v.getBoundingClientRect();if(r.top<innerHeight*0.8&&r.bottom>innerHeight*0.2&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});},{once:true,passive:true});
 </script>
 <script>(function(){function f(){document.body.style.paddingBottom=document.querySelector(".hd2").offsetHeight+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f)})()</script>
-<style>.st>div.lk{cursor:pointer;transition:background .2s}.st>div.lk:hover{background:rgba(255,77,0,.12)}</style>
-<script>(function(){var L={"스레드":"https://www.threads.com/@deulsseok.studio"};
-document.querySelectorAll(".st>div").forEach(function(d){var n=d.querySelector("span"),u=n&&L[n.textContent.trim()];if(!u)return;
-d.classList.add("lk");d.tabIndex=0;d.setAttribute("role","link");function go(){window.open(u,"_blank","noopener")}
-d.addEventListener("click",go);d.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})})()</script>
 <style>video,div[style*="subgrid"]{transition:border-color .35s ease,box-shadow .35s ease,transform .35s ease,opacity 1s ease}
 video:hover,div[style*="subgrid"]:hover{border-color:#FF4D00!important;box-shadow:0 0 0 2px #FF4D00,0 0 34px rgba(255,77,0,.65)!important}</style>
 <script>document.addEventListener("mouseover",function(e){var c=e.target.closest&&e.target.closest('div[style*="subgrid"]');if(c)c.style.transitionDelay="0s"})</script>
+<style>.lk{cursor:pointer;transition:background .2s,box-shadow .35s ease}.lk:hover{background:rgba(255,77,0,.12);box-shadow:inset 0 0 0 2px #FF4D00,0 0 30px rgba(255,77,0,.5)}</style>
+<script id="snslink">(function(){var L={"인스타그램":"https://www.instagram.com/deulsseok.studio","유튜브":"https://www.youtube.com/@deulsseok","스레드":"https://www.threads.com/@deulsseok.studio","틱톡":"https://www.tiktok.com/@deulsseok.studio"};
+document.querySelectorAll("span").forEach(function(n){var u=L[n.textContent.trim()];if(!u||!n.parentElement.querySelector("svg"))return;
+var d=n.parentElement.parentElement;d.classList.add("lk");d.tabIndex=0;d.setAttribute("role","link");function go(){window.open(u,"_blank","noopener")}
+d.addEventListener("click",go);d.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})})()</script>
 </body>
 </html>
