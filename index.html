@@ -58,16 +58,12 @@ p{line-height:1.85 !important}
 <line class="l" x1="550" y1="310" x2="143" y2="446" stroke="#E8590C" stroke-width="2.5" id="ls2" style="stroke-dashoffset:700"/>
 <line class="l" x1="550" y1="310" x2="946" y2="459" stroke="#E8590C" stroke-width="2.5" id="ls3" style="stroke-dashoffset:700"/>
 <line class="l" x1="550" y1="310" x2="550" y2="570" stroke="#E8590C" stroke-width="2.5" id="ls4" style="stroke-dashoffset:700"/>
-<line class="l" x1="550" y1="310" x2="374" y2="56" stroke="#E8590C" stroke-width="2.5" id="ls5" style="stroke-dashoffset:700"/>
-<line class="l" x1="550" y1="310" x2="726" y2="56" stroke="#E8590C" stroke-width="2.5" id="ls6" style="stroke-dashoffset:700"/>
 </svg>
 <a class="nd" href="work.html" id="ns0" style="left:0;top:0"><span>광고 레퍼런스</span><span style="font-size:.8em;font-weight:400;opacity:.9">사람 사는 이야기</span></a>
-<a class="nd" href="services.html" id="ns1" style="left:0;top:0"><span>SNS 광고대행</span><span style="font-size:.8em;font-weight:400;opacity:.9">사장님 ↔ 손님</span></a>
-<a class="nd" href="services.html" id="ns2" style="left:0;top:0"><span>들썩이가 간다</span><span style="font-size:.8em;font-weight:400;opacity:.9">동네 가게 리포터</span></a>
-<a class="nd" href="games.html" id="ns3" style="left:0;top:0"><span>게임 · 앱</span><span style="font-size:.8em;font-weight:400;opacity:.9">즐거움을 잇다</span></a>
-<a class="nd" href="contact.html" id="ns4" style="left:0;top:0"><span>문의하기</span><span style="font-size:.8em;font-weight:400;opacity:.9">contact@deulsseok.com</span></a>
-<a class="nd" href="about.html" id="ns6" style="left:0;top:0"><span>들썩입니다</span><span style="font-size:.8em;font-weight:400;opacity:.9">기획부터 하는 광고사</span></a>
-<a class="nd" href="services.html" id="ns5" style="left:0;top:0"><span>들썩스튜디오</span><span style="font-size:.8em;font-weight:400;opacity:.9">광고, 우리가 만듭니다</span></a>
+<a class="nd" href="services.html" id="ns1" style="left:0;top:0"><span>들썩스튜디오</span><span style="font-size:.8em;font-weight:400;opacity:.9">광고, 우리가 만듭니다</span></a>
+<a class="nd" href="games.html" id="ns2" style="left:0;top:0"><span>게임 · 앱</span><span style="font-size:.8em;font-weight:400;opacity:.9">즐거움을 잇다</span></a>
+<a class="nd" href="contact.html" id="ns3" style="left:0;top:0"><span>문의하기</span><span style="font-size:.8em;font-weight:400;opacity:.9">contact@deulsseok.com</span></a>
+<a class="nd" href="about.html" id="ns4" style="left:0;top:0"><span>들썩입니다</span><span style="font-size:.8em;font-weight:400;opacity:.9">기획부터 하는 광고사</span></a>
 <div id="orbWrap" style="position:absolute;left:50%;top:50%;width:clamp(220px,30vw,372px);aspect-ratio:1 / 1;transform:translate(-50%,-50%)">
 <div style="position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.30),transparent 70%);filter:blur(16px)"></div>
 <canvas id="deulOrb" style="position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 0 20px rgba(232,89,12,.45))"></canvas>
@@ -111,10 +107,10 @@ var IDLE=["가운데를 눌러 들썩여 보세요","눌러보세요, 동네가 
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function setHint(){if(phase<2){hint.textContent="";return;}var k=open?"o":"i";if(k!==curKey){curKey=k;cur=pick(open?OPENED:IDLE);}hint.textContent=cur;}
 setHint();
-var posD=[["16%","26%"],["84%","26%"],["13%","72%"],["86%","74%"],["50%","91%"],["34%","9%"],["66%","9%"]];
-var linD=[[176,161],[924,161],[143,446],[946,459],[550,570],[374,56],[726,56]];
-var posM=[["17.5%","25.78%"],["82.5%","25.78%"],["17.5%","74.22%"],["82.5%","74.22%"],["50%","86.72%"],["27.5%","13.28%"],["72.5%","13.28%"]];
-var linM=[[70,165],[330,165],[70,475],[330,475],[200,555],[110,85],[290,85]];
+var posD=[["16%","26%"],["84%","26%"],["13%","72%"],["86%","74%"],["50%","9%"]];
+var linD=[[176,161],[924,161],[143,446],[946,459],[550,56]];
+var posM=[["17.5%","25.78%"],["82.5%","25.78%"],["17.5%","74.22%"],["82.5%","74.22%"],["50%","13.28%"]];
+var linM=[[70,165],[330,165],[70,475],[330,475],[200,85]];
 var pos=posD,mob=false;
 function layout(){
 mob=window.innerWidth<=760;pos=mob?posM:posD;
@@ -124,7 +120,7 @@ sv.setAttribute("viewBox",mob?"0 0 400 640":"0 0 1100 620");
 ow.style.width=mob?"200px":"";
 var c=mob?[200,320]:[550,310],L=mob?linM:linD;
 var k=mob?400/st.clientWidth:1;
-for(var i=0;i<7;i++){var ln=document.getElementById("ls"+i),nd=document.getElementById("ns"+i);
+for(var i=0;i<5;i++){var ln=document.getElementById("ls"+i),nd=document.getElementById("ns"+i);
 var nx=L[i][0],ny=L[i][1],sx=c[0],sy=c[1],ex=nx,ey=ny;
 if(mob){var dx=nx-c[0],dy=ny-c[1],dl=Math.sqrt(dx*dx+dy*dy);sx=c[0]+dx/dl*50;sy=c[1]+dy/dl*50;
 var hw=nd.offsetWidth*k/2+3,hh=nd.offsetHeight*k/2+3,vx=c[0]-nx,vy=c[1]-ny;
@@ -133,7 +129,7 @@ ln.setAttribute("x1",sx);ln.setAttribute("y1",sy);ln.setAttribute("x2",ex);ln.se
 }
 layout();window.addEventListener("resize",function(){layout();render();});window.addEventListener("load",layout);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 function render(){
-for(var i=0;i<7;i++){
+for(var i=0;i<5;i++){
 var nd=document.getElementById("ns"+i),ln=document.getElementById("ls"+i);
 nd.style.cssText="left:"+pos[i][0]+";top:"+pos[i][1]+";background:#1A1714;color:#EFE9DD;opacity:"+(open?1:0)+";transform:translate(-50%,-50%) scale("+(open?1:0.5)+");pointer-events:"+(open?"auto":"none")+";transition-delay:"+(open?(0.5+i*0.12):0)+"s";
 ln.style.cssText="stroke-dashoffset:"+(open?0:700)+";transition-delay:"+(open?(i*0.12):0)+"s";}
