@@ -126,5 +126,10 @@ t.forEach(function(el){io2.observe(el);});
 document.addEventListener("touchstart",function(){[].slice.call(document.querySelectorAll("video")).forEach(function(v){var r=v.getBoundingClientRect();if(r.top<innerHeight*0.8&&r.bottom>innerHeight*0.2&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});},{once:true,passive:true});
 </script>
 <script>(function(){function f(){document.body.style.paddingBottom=document.querySelector(".hd2").offsetHeight+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f)})()</script>
+<style>.st>div.lk{cursor:pointer;transition:background .2s}.st>div.lk:hover{background:rgba(255,77,0,.12)}</style>
+<script>(function(){var L={"스레드":"https://www.threads.com/@deulsseok.studio"};
+document.querySelectorAll(".st>div").forEach(function(d){var n=d.querySelector("span"),u=n&&L[n.textContent.trim()];if(!u)return;
+d.classList.add("lk");d.tabIndex=0;d.setAttribute("role","link");function go(){window.open(u,"_blank","noopener")}
+d.addEventListener("click",go);d.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})})()</script>
 </body>
 </html>
