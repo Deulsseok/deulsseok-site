@@ -142,7 +142,7 @@ var c=mob?[200,320]:[550,310],L=mob?linM:linD;
 var k=mob?400/st.clientWidth:1;
 for(var i=0;i<6;i++){var ln=document.getElementById("ls"+i),nd=document.getElementById("ns"+i);
 var nx=L[i][0],ny=L[i][1],sx=c[0],sy=c[1],ex=nx,ey=ny;
-if(mob){var dx=nx-c[0],dy=ny-c[1],dl=Math.sqrt(dx*dx+dy*dy);sx=c[0]+dx/dl*50;sy=c[1]+dy/dl*50;
+if(mob){var dx=nx-c[0],dy=ny-c[1],dl=Math.sqrt(dx*dx+dy*dy);sx=c[0];sy=c[1];
 var hw=nd.offsetWidth*k/2+3,hh=nd.offsetHeight*k/2+3,vx=c[0]-nx,vy=c[1]-ny;
 var t=Math.min(Math.abs(vx)>0.01?hw/Math.abs(vx):1e9,Math.abs(vy)>0.01?hh/Math.abs(vy):1e9);ex=nx+vx*t;ey=ny+vy*t;}
 ln.setAttribute("x1",sx);ln.setAttribute("y1",sy);ln.setAttribute("x2",ex);ln.setAttribute("y2",ey);}
