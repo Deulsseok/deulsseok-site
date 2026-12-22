@@ -80,5 +80,9 @@ p{line-height:1.85 !important}
 <script>document.querySelectorAll(".mq").length;</script>
 <script>(function(){function f(){document.body.style.paddingBottom=document.querySelector(".hd2").offsetHeight+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f)})()</script>
 <script>document.querySelectorAll(".ip>span,.ip~*").forEach(function(el,i){el.classList.add("hd");el.style.animationDelay=(i*0.12)+"s";});</script>
+<script id="snslink">(function(){var L={"인스타그램":"https://www.instagram.com/deulsseok.studio","유튜브":"https://www.youtube.com/@deulsseok","스레드":"https://www.threads.com/@deulsseok.studio","틱톡":"https://www.tiktok.com/@deulsseok.studio"};
+document.querySelectorAll("span").forEach(function(n){var u=L[n.textContent.trim()];if(!u||!n.parentElement.querySelector("svg"))return;
+var d=n.parentElement.parentElement;d.classList.add("lk");d.tabIndex=0;d.setAttribute("role","link");function go(){window.open(u,"_blank","noopener")}
+d.addEventListener("click",go);d.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})})()</script>
 </body>
 </html>
