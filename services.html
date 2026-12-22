@@ -55,6 +55,7 @@ p{line-height:1.85 !important}
 <style>.card p,.card p *,.card div,.card span,.card li,.card a{font-size:20px !important}</style>
 <style>.rv{transform:translateY(70px)}.rv.in{transform:none}.rv.hv{transition:opacity 1s ease,transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}.rv.in.hv:hover,.rv.in.hv.act{transform:translateY(-8px)}</style>
 <style>@media (hover:hover){.hv.act:not(:hover){border-color:rgba(239,233,221,.22) !important;box-shadow:none !important}.rv.in.hv.act:not(:hover),.hv.act:not(:hover){transform:none}.hv:hover{border-color:#FF4D00 !important;box-shadow:0 0 0 1px #FF4D00,0 0 34px rgba(255,77,0,.55) !important}}</style>
+<style>.hd{opacity:0;transform:translateY(24px);animation:hdIn .9s cubic-bezier(.2,.7,.2,1) forwards}@keyframes hdIn{to{opacity:1;transform:none}}</style>
 </head>
 <body>
 
@@ -137,5 +138,6 @@ t.forEach(function(el){io2.observe(el);});
 })();
 </script>
 <script>(function(){function f(){document.body.style.paddingBottom=document.querySelector(".hd2").offsetHeight+"px"}f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f)})()</script>
+<script>document.querySelectorAll("h1,h1~p").forEach(function(el,i){el.classList.add("hd");el.style.animationDelay=(i*0.12)+"s";});</script>
 </body>
 </html>
