@@ -131,5 +131,8 @@ document.addEventListener("touchstart",function(){[].slice.call(document.querySe
 document.querySelectorAll(".st>div").forEach(function(d){var n=d.querySelector("span"),u=n&&L[n.textContent.trim()];if(!u)return;
 d.classList.add("lk");d.tabIndex=0;d.setAttribute("role","link");function go(){window.open(u,"_blank","noopener")}
 d.addEventListener("click",go);d.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})})()</script>
+<style>video,div[style*="subgrid"]{transition:border-color .35s ease,box-shadow .35s ease,transform .35s ease,opacity 1s ease}
+video:hover,div[style*="subgrid"]:hover{border-color:#FF4D00!important;box-shadow:0 0 0 2px #FF4D00,0 0 34px rgba(255,77,0,.65)!important}</style>
+<script>document.addEventListener("mouseover",function(e){var c=e.target.closest&&e.target.closest('div[style*="subgrid"]');if(c)c.style.transitionDelay="0s"})</script>
 </body>
 </html>
